@@ -1,0 +1,108 @@
+﻿@using BusBooking.Models
+@model List<Trip>
+
+@{
+    ViewData["Title"] = "Управление рейсами";
+    var routes = ViewBag.Routes as List<TransportRoute>;
+    var buses = ViewBag.Buses as List<Bus>;
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+    <h2 class="mb-4">Управление рейсами</h2>
+
+    <div class="card mb-4">
+        <div class="card-header">Добавить рейс</div>
+        <div class="card-body">
+            <form method="post" action="/Dispatcher/AddTrip">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="AvailableSeats" value="0" />
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <select name="RouteId" class="form-select" required>
+                            <option value="">-- Маршрут --</option>
+                            @foreach (var r in routes)
+                            {
+                                <option value="@r.Id">@r.DepartureCity -> @r.ArrivalCity</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select name="BusId" class="form-select" required>
+                            <option value="">-- Автобус --</option>
+                            @foreach (var b in buses)
+                            {
+                                <option value="@b.Id">@b.Model (@b.TotalSeats мест)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="datetime-local" name="DepartureTime" class="form-control" required />
+                    </div>
+                    <div class="col-md-2">
+                        <input type="datetime-local" name="ArrivalTime" class="form-control" required />
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" name="DriverName" class="form-control" placeholder="Водитель" required />
+                    </div>
+                    <div class="col-md-2">
+                        <input type="number" step="100" name="Price" class="form-control" placeholder="Цена" required />
+                    </div>
+                    <div class="col-md-2 mt-2">
+                        <button type="submit" class="btn btn-primary w-100">Добавить рейс</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Маршрут</th>
+                <th>Отправление</th>
+                <th>Прибытие</th>
+                <th>Водитель</th>
+                <th>Автобус</th>
+                <th>Цена</th>
+                <th>Мест</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var t in Model)
+                {
+                    <tr>
+                        <td>@t.Id</td>
+                        <td>@t.Route?.DepartureCity - @t.Route?.ArrivalCity</td>
+                        <td>@t.DepartureTime.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@t.ArrivalTime.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@t.DriverName</td>
+                        <td>@t.Bus?.Model (@t.Bus?.TotalSeats мест)</td>
+                        <td>@t.Price ₽</td>
+                        <td>@t.AvailableSeats</td>
+                        <td>
+                            <form method="post" action="/Dispatcher/DeleteTrip" onsubmit="return confirm('Удалить рейс?')">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@t.Id" />
+                                <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="9" class="text-center">Нет рейсов</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

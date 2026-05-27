@@ -1,0 +1,96 @@
+﻿@model BusBooking.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<style>
+    .register-container {
+        max-width: 500px;
+        margin: 50px auto;
+    }
+
+    .register-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .register-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .register-body {
+        padding: 30px;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        border: 1px solid #e0e0e0;
+        padding: 12px 15px;
+    }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+    .btn-register {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        padding: 12px;
+        border-radius: 10px;
+        font-weight: bold;
+        width: 100%;
+        color: white;
+    }
+</style>
+
+<div class="register-container">
+    <div class="register-card">
+        <div class="register-header">
+            <h2>✨ Создать аккаунт</h2>
+            <p>Начните путешествовать с нами</p>
+        </div>
+        <div class="register-body">
+            <form method="post" action="/Account/Register">
+                <div asp-validation-summary="All" class="text-danger" style="margin-bottom: 15px;"></div>
+
+                <div class="form-group mb-3">
+                    <label>👤 ФИО</label>
+                    <input type="text" name="FullName" class="form-control" placeholder="Иванов Иван Иванович" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>📧 Email</label>
+                    <input type="email" name="Email" class="form-control" placeholder="example@mail.ru" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>📱 Телефон</label>
+                    <input type="text" name="Phone" class="form-control" placeholder="+7 (XXX) XXX-XX-XX" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>🔒 Пароль</label>
+                    <input type="password" name="Password" class="form-control" placeholder="Минимум 4 символа" />
+                </div>
+
+                <div class="form-group mb-4">
+                    <label>🔒 Подтверждение пароля</label>
+                    <input type="password" name="ConfirmPassword" class="form-control" placeholder="Повторите пароль" />
+                </div>
+
+                <button type="submit" class="btn-register">Зарегистрироваться →</button>
+            </form>
+
+            <div class="text-center mt-4">
+                <p>Уже есть аккаунт? <a href="/Account/Login" style="color: #667eea;">Войти</a></p>
+            </div>
+        </div>
+    </div>
+</div>

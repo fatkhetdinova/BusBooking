@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Панель диспетчера";
+    var stats = ViewBag.Stats;
+}
+
+<h2>Панель диспетчера</h2>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3>@stats.TotalBookings</h3>
+                <p>Всего бронирований</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center bg-warning">
+            <div class="card-body">
+                <h3>@stats.NewBookings</h3>
+                <p>Новых</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center bg-success">
+            <div class="card-body">
+                <h3>@stats.ConfirmedBookings</h3>
+                <p>Подтверждено</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center bg-danger">
+            <div class="card-body">
+                <h3>@stats.CancelledBookings</h3>
+                <p>Отменено</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4"><a href="/Dispatcher/Bookings" class="btn btn-primary w-100">Все бронирования</a></div>
+    <div class="col-md-4"><a href="/Dispatcher/Routes" class="btn btn-primary w-100">Маршруты</a></div>
+    <div class="col-md-4"><a href="/Dispatcher/Trips" class="btn btn-primary w-100">Рейсы</a></div>
+</div>

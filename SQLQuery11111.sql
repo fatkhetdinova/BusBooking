@@ -1,0 +1,1 @@
+﻿SELECT Id, Model, RegistrationNumber FROM Buses WHERE Id IN (1, 3);

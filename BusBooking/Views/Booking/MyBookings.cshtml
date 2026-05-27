@@ -1,0 +1,95 @@
+﻿@model List<BusBooking.Models.Booking>
+
+@{
+    ViewData["Title"] = "Мои бронирования";
+}
+
+<h2>Мои бронирования</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        У вас пока нет бронирований. <a href="/Trip/Search">Найти рейс</a>
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Маршрут</th>
+                <th>Дата и время</th>
+                <th>Место</th>
+                <th>Статус</th>
+                <th>Пожелания</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var b in Model)
+            {
+                <tr>
+                    <td>
+                        @b.Trip?.Route?.DepartureCity → @b.Trip?.Route?.ArrivalCity
+                    </td>
+                    <td>
+                        @b.Trip?.DepartureTime.ToString("dd.MM.yyyy HH:mm")
+                    </td>
+                    <td>
+                        @b.TripSeat?.SeatNumber
+                    </td>
+                    <td>
+                        @if (b.Status == "New")
+                        {
+                            <span class="badge bg-warning">Новое</span>
+                        }
+                        else if (b.Status == "Confirmed")
+                        {
+                            <span class="badge bg-success">Подтверждено</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Отменено</span>
+                        }
+                    </td>
+                    <td>
+                        @if (b.HasChildSeat)
+                        {
+                            <span>🧒</span>
+                        }
+                        @if (b.HasAnimal)
+                        {
+                            <span>🐕</span>
+                        }
+                        @if (b.HasBigLuggage)
+                        {
+                            <span>🧳</span>
+                        }
+                        @if (b.IsComfortClass)
+                        {
+                            <span>✨</span>
+                        }
+                        @if (!string.IsNullOrEmpty(b.StopRequest))
+                        {
+                            <span>📍 @b.StopRequest</span>
+                        }
+                    </td>
+                    <td>
+                        @if (b.Status == "New")
+                        {
+                            <form method="post" asp-action="Cancel" asp-route-id="@b.Id" onsubmit="return confirm('Отменить бронирование?')">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-danger">Отменить</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

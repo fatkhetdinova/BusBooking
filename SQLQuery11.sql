@@ -1,0 +1,1 @@
+﻿ALTER TABLE CharterRequests ADD CONSTRAINT FK_CharterRequests_Buses FOREIGN KEY (AssignedVehicleId) REFERENCES Buses(Id);

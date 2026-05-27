@@ -1,0 +1,1 @@
+﻿SELECT * FROM Trips WHERE RouteId = 30;

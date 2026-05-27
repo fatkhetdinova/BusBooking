@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Поиск рейсов";
+}
+
+<style>
+    .search-container {
+        max-width: 600px;
+        margin: 0 auto;
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+</style>
+
+<h2 class="text-center mb-4">🚍 Поиск рейсов</h2>
+
+<div class="search-container">
+    <form method="post" asp-action="Search">
+        <div class="mb-3">
+            <label class="form-label">Откуда</label>
+            <select name="fromCity" class="form-control" required>
+                <option value="">-- Выберите город --</option>
+                <option value="Kazan">Казань</option>
+                <option value="Moscow">Москва</option>
+                <option value="Nizhny Novgorod">Нижний Новгород</option>
+                <option value="Samara">Самара</option>
+                <option value="Yoshkar Ola">Йошкар-Ола</option>
+                <option value="Cheboksary">Чебоксары</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Куда</label>
+            <select name="toCity" class="form-control" required>
+                <option value="">-- Выберите город --</option>
+                <option value="Kazan">Казань</option>
+                <option value="Moscow">Москва</option>
+                <option value="Nizhny Novgorod">Нижний Новгород</option>
+                <option value="Samara">Самара</option>
+                <option value="Yoshkar Ola">Йошкар-Ола</option>
+                <option value="Cheboksary">Чебоксары</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">🔍 Найти рейсы</button>
+    </form>
+</div>

@@ -1,0 +1,132 @@
+﻿@model List<BusBooking.Models.Trip>
+
+@{
+    ViewData["Title"] = "Результаты поиска";
+}
+
+<style>
+    .trip-card {
+        border-radius: 16px;
+        transition: transform 0.2s, box-shadow 0.2s;
+        margin-bottom: 20px;
+        border: none;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+        .trip-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+    .btn-book {
+        background-color: #f5a623;
+        border: none;
+        border-radius: 40px;
+        padding: 8px 24px;
+        font-weight: 600;
+    }
+
+        .btn-book:hover {
+            background-color: #e09510;
+            transform: scale(1.02);
+        }
+
+    .price {
+        font-size: 24px;
+        font-weight: 800;
+        color: #2c3e66;
+    }
+
+    .seats-available {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .seats-green {
+        color: #28a745;
+    }
+
+    .seats-red {
+        color: #dc3545;
+    }
+
+    .seats-orange {
+        color: #fd7e14;
+    }
+</style>
+
+<div class="container">
+    <h2 class="mb-4">🚍 Доступные рейсы</h2>
+  
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            😕 Рейсов не найдено. Попробуйте изменить направление.
+            <br />
+            <a href="/Trip/Search" class="btn btn-outline-primary mt-3">🔍 Вернуться к поиску</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var trip in Model)
+            {
+                var availableSeatsCount = trip.TripSeats?.Count(s => s.IsAvailable) ?? trip.AvailableSeats;
+                var seatsClass = availableSeatsCount == 0 ? "seats-red" : (availableSeatsCount <= 10 ? "seats-orange" : "seats-green");
+
+                <div class="col-md-6">
+                    <div class="card trip-card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-8">
+                                    <h4 class="fw-bold">
+                                        🚏 @trip.Route?.DepartureCity → @trip.Route?.ArrivalCity
+                                    </h4>
+                                    <div class="mt-2">
+                                        <span class="badge bg-secondary">📅 @trip.DepartureTime.ToString("dd.MM.yyyy")</span>
+                                        <span class="badge bg-secondary ms-2">⏰ @trip.DepartureTime.ToString("HH:mm")</span>
+                                        <span class="badge bg-secondary ms-2">🚌 @trip.Bus?.Model (@trip.Bus?.RegistrationNumber)</span>
+                                    </div>
+                                    <div class="mt-2">
+                                        <span>⏱️ В пути: @((trip.ArrivalTime - trip.DepartureTime).Hours) ч.</span>
+                                    </div>
+                                    <div class="mt-2">
+                                        <span class="seats-available @seatsClass">
+                                            🪑 Свободно мест:@trip.TripSeats?.Count(s => s.IsAvailable) / @trip.Bus?.TotalSeats
+                                        </span>
+                                    </div>
+                                    <div class="mt-2">
+                                        @if (trip.Bus?.HasAirConditioning == true)
+                                        {
+                                            <span class="me-2">❄️ Кондиционер</span>
+                                        }
+                                        @if (trip.Bus?.HasWC == true)
+                                        {
+                                            <span class="me-2">🚽 Туалет</span>
+                                        }
+                                        @if (trip.Bus?.HasTV == true)
+                                        {
+                                            <span class="me-2">📺 TV</span>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="col-4 text-end">
+                                    <div class="price">@trip.Price ₽</div>
+                                    <div class="text-muted small">за место</div>
+                                    @if (availableSeatsCount > 0)
+                                    {
+                                        <a href="/Trip/SelectSeat/@trip.Id" class="btn btn-book mt-3 text-white w-100">Выбрать место →</a>
+                                    }
+                                    else
+                                    {
+                                        <button class="btn btn-secondary mt-3 w-100" disabled>❌ Мест нет</button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

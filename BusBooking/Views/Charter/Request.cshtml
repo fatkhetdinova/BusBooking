@@ -1,0 +1,243 @@
+﻿@model BusBooking.Models.CharterRequest
+
+@{
+    ViewData["Title"] = "Аренда транспорта";
+}
+
+<style>
+    .charter-form {
+        max-width: 700px;
+        margin: 0 auto;
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .charter-header {
+        background: linear-gradient(135deg, #1a4d8c 0%, #2c3e66 100%);
+        color: white;
+        padding: 40px 0;
+        border-radius: 20px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .btn-submit {
+        background-color: #f5a623;
+        border: none;
+        padding: 12px 30px;
+        font-weight: bold;
+        border-radius: 30px;
+        color: white;
+        cursor: pointer;
+        width: 100%;
+        font-size: 16px;
+    }
+
+        .btn-submit:hover {
+            background-color: #e09510;
+        }
+
+    .vehicle-option {
+        border: 2px solid #e0e0e0;
+        border-radius: 15px;
+        padding: 10px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        height: 130px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: white;
+    }
+
+        .vehicle-option:hover {
+            border-color: #f5a623;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .vehicle-option.selected {
+            border-color: #f5a623;
+            background-color: #fff8f0;
+        }
+
+        .vehicle-option input {
+            display: none;
+        }
+
+        .vehicle-option h5 {
+            margin-bottom: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+    .vehicle-icon {
+        font-size: 32px;
+        margin-bottom: 5px;
+    }
+
+    .form-control:focus {
+        border-color: #f5a623;
+        box-shadow: 0 0 0 3px rgba(245,166,35,0.1);
+    }
+
+    label {
+        font-weight: 500;
+        color: #333;
+    }
+
+    .required-field:after {
+        content: " *";
+        color: red;
+    }
+</style>
+
+<div class="charter-header">
+    <div class="container">
+        <h1>🚌 Аренда транспорта</h1>
+        <p>Выберите подходящий транспорт и оставьте заявку</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="charter-form">
+        <form method="post" asp-action="Request" asp-controller="Charter">
+            @Html.AntiForgeryToken()
+
+     
+            <h4 class="mb-3 text-center">Выберите тип транспорта *</h4>
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="vehicle-option text-center" onclick="selectVehicle(this, 50, 'Автобус')">
+                        <div class="vehicle-icon">🚌</div>
+                        <h5>Автобус<br><span style="font-size:12px;">до 50 мест</span></h5>
+                        <input type="radio" name="VehicleType" value="Автобус" required />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="vehicle-option text-center" onclick="selectVehicle(this, 20, 'Микроавтобус')">
+                        <div class="vehicle-icon">🚐</div>
+                        <h5>Микроавтобус<br><span style="font-size:12px;">до 20 мест</span></h5>
+                        <input type="radio" name="VehicleType" value="Микроавтобус" required />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="vehicle-option text-center" onclick="selectVehicle(this, 4, 'Легковой автомобиль')">
+                        <div class="vehicle-icon">🚘</div>
+                        <h5>Легковой<br>автомобиль<br><span style="font-size:12px;">до 4 мест</span></h5>
+                        <input type="radio" name="VehicleType" value="Легковой автомобиль" required />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Ваше имя</label>
+                    <input type="text" name="FullName" class="form-control" required />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="Email" class="form-control" required />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Телефон</label>
+                    <input type="text" name="Phone" class="form-control" required />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Количество пассажиров</label>
+                    <input type="number" name="PassengerCount" id="PassengerCount" class="form-control" min="1" max="50" value="1" required />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-5 mb-3">
+                    <label class="form-label">Откуда</label>
+                    <input type="text" name="DepartureCity" class="form-control" placeholder="Казань" required />
+                </div>
+                <div class="col-md-5 mb-3">
+                    <label class="form-label">Куда</label>
+                    <input type="text" name="ArrivalCity" class="form-control" placeholder="Москва" required />
+                </div>
+                <div class="col-md-2 mb-3">
+                    <label class="form-label">Часов</label>
+                    <input type="number" name="HoursCount" class="form-control" min="1" max="24" value="4" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Дата поездки</label>
+                <input type="date" name="TripDate" class="form-control" value="@DateTime.Now.AddDays(7).ToString("yyyy-MM-dd")" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Дополнительные услуги</label>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-check">
+                            <input type="checkbox" name="HasChildSeat" class="form-check-input" value="true" />
+                            <label class="form-check-label">Детское кресло</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-check">
+                            <input type="checkbox" name="HasAnimal" class="form-check-input" value="true" />
+                            <label class="form-check-label">Перевозка животных</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Особые пожелания</label>
+                <textarea name="Requests" class="form-control" rows="3" placeholder="Например: нужна остановка в кафе..."></textarea>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn-submit">Отправить заявку</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function selectVehicle(element, maxPassengers, vehicleType) {
+        document.querySelectorAll('.vehicle-option').forEach(opt => {
+            opt.classList.remove('selected');
+        });
+        element.classList.add('selected');
+
+        const passengerInput = document.getElementById('PassengerCount');
+        passengerInput.max = maxPassengers;
+        if (parseInt(passengerInput.value) > maxPassengers) {
+            passengerInput.value = maxPassengers;
+        }
+        if (parseInt(passengerInput.value) < 1) {
+            passengerInput.value = 1;
+        }
+
+        const radio = element.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const selectedRadio = document.querySelector('input[name="VehicleType"]:checked');
+        if (selectedRadio) {
+            const parent = selectedRadio.closest('.vehicle-option');
+            if (parent) {
+                parent.classList.add('selected');
+            }
+        }
+    });
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,124 @@
+﻿@model List<BusBooking.Models.CharterRequest>
+
+@{
+    ViewData["Title"] = "Мои заявки";
+}
+
+<h2>Мои заявки на аренду транспорта</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        У вас пока нет заявок. <a href="/Charter/Request">Оставить заявку</a>
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Транспорт</th>
+                <th>Маршрут</th>
+                <th>Дата</th>
+                <th>Часов</th>
+                <th>Пассажиров</th>
+                <th>Статус</th>
+                <th>Назначенный транспорт</th>
+                <th>Дата заявки</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var request in Model)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(request.VehicleType))
+                        {
+                            @request.VehicleType
+                        }
+                        else
+                        {
+                            <span>Не указан</span>
+                        }
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(request.DepartureCity) && !string.IsNullOrEmpty(request.ArrivalCity))
+                        {
+                            @(request.DepartureCity + " - " + request.ArrivalCity)
+                        }
+                        else
+                        {
+                            <span>Не указан</span>
+                        }
+                    </td>
+                    <td>
+                        @if (request.TripDate > DateTime.Now.AddDays(-1))
+                        {
+                            @request.TripDate.ToString("dd.MM.yyyy")
+                        }
+                        else
+                        {
+                            <span>Не указана</span>
+                        }
+                    </td>
+                    <td>
+                        @if (request.HoursCount > 0)
+                        {
+                            @request.HoursCount
+                        }
+                        else
+                        {
+                            <span>Не указано</span>
+                        }
+                    </td>
+                    <td>@request.PassengerCount</td>
+                    <td>
+                        @if (request.Status == "New")
+                        {
+                            <span class="badge bg-warning">На рассмотрении</span>
+                        }
+                        else if (request.Status == "Confirmed")
+                        {
+                            <span class="badge bg-success">Подтверждена</span>
+                        }
+                        else if (request.Status == "Rejected")
+                        {
+                            <span class="badge bg-danger">Отклонена</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Отменена</span>
+                        }
+                    </td>
+                    <td>
+                        @if (request.AssignedBus != null)
+                        {
+                            @(request.AssignedBus.Model + " (" + request.AssignedBus.RegistrationNumber + ")")
+                        }
+                        else
+                        {
+                            <span>—</span>
+                        }
+                    </td>
+                    <td>@request.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>
+                        @if (request.Status == "New")
+                        {
+                            <a href="/Charter/Cancel?id=@request.Id" class="btn btn-sm btn-danger" onclick="return confirm('Отменить заявку?')">Отменить</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

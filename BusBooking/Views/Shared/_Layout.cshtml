@@ -1,0 +1,220 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ТАТавтобус</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+    
+        .top-bar {
+            background-color: #f8f9fa;
+            padding: 10px 0;
+            font-size: 14px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+            .top-bar a {
+                color: #6c757d;
+                text-decoration: none;
+                margin: 0 10px;
+            }
+
+        .main-navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+
+        .navbar-brand img {
+            max-height: 50px;
+        }
+
+        .phone-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a4d8c;
+            text-align: right;
+        }
+
+            .phone-number small {
+                font-size: 12px;
+                font-weight: normal;
+                color: #6c757d;
+                display: block;
+            }
+
+        .footer {
+            background-color: #1a2b3f;
+            color: #adb5bd;
+            padding: 50px 0 20px;
+            margin-top: 60px;
+        }
+
+            .footer h5 {
+                color: white;
+                margin-bottom: 20px;
+            }
+
+            .footer a {
+                color: #adb5bd;
+                text-decoration: none;
+            }
+
+                .footer a:hover {
+                    color: #f5a623;
+                }
+
+        .copyright {
+            border-top: 1px solid #2c3e50;
+            padding-top: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+  
+    <div class="top-bar">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <i class="fas fa-envelope"></i> info@tatautobus.ru
+                    <i class="fas fa-map-marker-alt ms-3"></i> г. Казань, ул. Аметьевская магистраль 18, к.5
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="#"><i class="fab fa-telegram"></i> Max</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  
+    <div class="main-navbar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-3">
+                    <a class="navbar-brand" href="/">
+                        <img src="/images/logo.png" alt="ТАТавтобус" style="max-height: 50px;">
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <ul class="nav justify-content-center">
+                        <li class="nav-item"><a class="nav-link" href="/Home/About">О компании</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Fleet/Index">Автобусы</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Trip/Search">Поиск рейсов</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Home/Reviews">Отзывы</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Home/Contacts">Контакты</a></li>
+
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            @if (!User.IsInRole("Dispatcher"))
+                            {
+                                <li class="nav-item"><a class="nav-link" href="/Charter/Request">📝 Заказать транспорт</a></li>
+                                <li class="nav-item"><a class="nav-link" href="/Charter/MyRequests">📋 Мои заявки</a></li>
+                                <li class="nav-item"><a class="nav-link" href="/Booking/MyBookings">📋 Мои бронирования</a></li>
+                            }
+                        }
+
+                        @if (User.Identity.IsAuthenticated && User.IsInRole("Dispatcher"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="dispatcherDropdown" role="button" data-bs-toggle="dropdown">
+                                    👨‍💼 Диспетчер
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="dispatcherDropdown">
+                                    <li><a class="dropdown-item" href="/Dispatcher">📊 Панель</a></li>
+                                    <li><a class="dropdown-item" href="/Dispatcher/Bookings">📋 Бронирования</a></li>
+                                    <li><a class="dropdown-item" href="/Dispatcher/CharterRequests">📝 Заявки на аренду</a></li>
+                                    
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="/Dispatcher/Routes">🗺️ Маршруты</a></li>
+                                    <li><a class="dropdown-item" href="/Dispatcher/Trips">🚍 Рейсы</a></li>
+                                    <li><a class="dropdown-item" href="/Dispatcher/Buses">🚌 Автобусы</a></li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+                </div>
+                <div class="col-md-3 text-end">
+              
+                    <div class="phone-number">
+                        <a href="tel:+7 (988) 88-88-888" style="color: #1a4d8c; text-decoration: none; font-weight: 700;">+7 (988) 88-88-888</a>
+                        <small class="d-block">Ежедневно, 24 часа</small>
+                    </div>
+                    <div class="mt-2">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <span class="me-2">Привет, @User.Identity.Name!</span>
+                            <a href="/Account/Logout" class="btn btn-sm btn-outline-danger">Выйти</a>
+                        }
+                        else
+                        {
+                            <a href="/Account/Login" class="btn btn-sm btn-outline-primary me-1">Вход</a>
+                            <a href="/Account/Register" class="btn btn-sm btn-primary">Регистрация</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+ 
+    <div>
+        @RenderBody()
+    </div>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>ТАТавтобус</h5>
+                    <p>Транспортная компания. Аренда автобусов, микроавтобусов и автомобилей с водителем в Казани с 2007 года.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Быстрые ссылки</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/Home/About">О компании</a></li>
+                        <li><a href="/Trip/Search">Поиск рейсов</a></li>
+                        <li><a href="/Home/Reviews">Отзывы</a></li>
+                        <li><a href="/Home/Contacts">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Контакты</h5>
+                    <p>
+                        <i class="fas fa-phone-alt"></i> +7 (988) 88-88-888<br>
+                        <i class="fas fa-envelope"></i> info@tatautobus.ru<br>
+                        <i class="fas fa-map-marker-alt"></i> г. Казань, ул. Аметьевская магистраль 18, к.5
+                    </p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 ТАТавтобус. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

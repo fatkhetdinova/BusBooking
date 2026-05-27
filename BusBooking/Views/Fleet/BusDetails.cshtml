@@ -1,0 +1,96 @@
+﻿@{
+    ViewData["Title"] = "Автобусы";
+}
+
+<style>
+    .vehicle-detail-hero {
+        background: linear-gradient(135deg, #1a4d8c 0%, #2c3e66 100%);
+        color: white;
+        padding: 60px 0;
+        border-radius: 20px;
+        margin-bottom: 40px;
+        text-align: center;
+    }
+
+    .spec-list {
+        list-style: none;
+        padding: 0;
+    }
+
+        .spec-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .spec-list i {
+            width: 30px;
+            color: #f5a623;
+        }
+
+    .price-badge {
+        background: #f5a623;
+        color: #1a4d8c;
+        padding: 15px;
+        border-radius: 15px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+        .price-badge .price {
+            font-size: 32px;
+            font-weight: 800;
+        }
+</style>
+
+<div class="vehicle-detail-hero">
+    <div class="container">
+        <h1 class="display-4 fw-bold">🚌 Большие автобусы</h1>
+        <p class="lead">Комфортные автобусы для групповых поездок, экскурсий и туров</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <img src="/images/bus-50.jpg" class="img-fluid rounded" style="width: 100%; border-radius: 20px;">
+        </div>
+        <div class="col-md-6">
+            <h2>Характеристики</h2>
+            <ul class="spec-list">
+                <li><i class="fas fa-users"></i> Количество мест: 50-53</li>
+                <li><i class="fas fa-snowflake"></i> Мощный кондиционер</li>
+                <li><i class="fas fa-toilet"></i> Биотуалет</li>
+                <li><i class="fas fa-tv"></i> Телевизор, аудиосистема</li>
+                <li><i class="fas fa-microphone"></i> Микрофон для экскурсовода</li>
+                <li><i class="fas fa-charging-station"></i> USB-розетки у каждого кресла</li>
+                <li><i class="fas fa-bed"></i> Откидные кресла с подголовниками</li>
+                <li><i class="fas fa-car"></i> Большой багажный отсек</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="price-badge">
+                <div class="price">от 2500 ₽/час</div>
+                <span>Минимальный заказ — 2 часа</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="price-badge">
+                <div class="price">от 120 ₽/км</div>
+                <span>Междугородние перевозки</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="price-badge" style="background:#2c3e66; color:white;">
+                <div class="price">Бесплатно</div>
+                <span>Детское кресло, ожидание</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="/Trip/Search" class="btn btn-primary btn-lg">🚍 Забронировать автобус</a>
+    </div>
+</div>

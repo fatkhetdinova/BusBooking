@@ -1,0 +1,1 @@
+﻿SELECT Id, Model, TotalSeats FROM Buses;

@@ -1,0 +1,125 @@
+﻿@{
+    ViewData["Title"] = "Отзывы";
+}
+
+<style>
+    .review-card {
+        border: none;
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        transition: transform 0.3s;
+    }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .review-name {
+        font-weight: 700;
+        color: #1a4d8c;
+    }
+
+    .review-date {
+        font-size: 12px;
+        color: #999;
+    }
+
+    .stars {
+        color: #f5a623;
+        margin-bottom: 15px;
+    }
+
+    .review-text {
+        font-style: italic;
+        line-height: 1.6;
+    }
+</style>
+
+<div class="container">
+    <h1 class="text-center mb-4">⭐ Отзывы наших клиентов</h1>
+    <p class="text-center mb-5">Более 98% наших клиентов рекомендуют нас друзьям и знакомым</p>
+
+    <div class="row">
+
+        <div class="col-md-6">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">
+                    "Отличный сервис аренды автобусов! Вежливые водители, чистые и удобные автобусы.
+                    Идеально подошло для нашей групповой поездки в Москву. Рекомендую всем, кто ищет
+                    надежный транспорт для больших компаний."
+                </p>
+                <div class="review-name">Василий</div>
+                <div class="review-date">30.10.2018</div>
+            </div>
+        </div>
+
+
+        <div class="col-md-6">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">
+                    "Заказывали микроавтобус для корпоратива. Машина приехала вовремя, чистая,
+                    кондиционер работал отлично. Водитель вежливый, помог с багажом. Обязательно
+                    обратимся ещё!"
+                </p>
+                <div class="review-name">Елена</div>
+                <div class="review-date">25.08.2022</div>
+            </div>
+        </div>
+
+ 
+        <div class="col-md-6">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">
+                    "Ездили с классом на экскурсию. Всё отлично: автобус комфортный, с туалетом
+                    и кондиционером. Водитель профессионал, дорогу знает отлично. Будем сотрудничать!"
+                </p>
+                <div class="review-name">Анна Ивановна</div>
+                <div class="review-date">05.03.2013</div>
+            </div>
+        </div>
+
+
+        <div class="col-md-6">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">
+                    "Пользовались услугами компании для свадебного кортежа. Всё на высшем уровне:
+                    красивые машины, водители в костюмах, приехали заранее. Спасибо!"
+                </p>
+                <div class="review-name">Марат и Гульнара</div>
+                <div class="review-date">10.04.2026</div>
+            </div>
+        </div>
+    </div>
+
+
+    <h2 class="text-center mt-5 mb-4">🚌 Нас выбирают</h2>
+    <div class="row">
+        <div class="col-md-4 text-center">
+            <div class="card p-3">
+                <i class="fas fa-school fa-3x" style="color: #f5a623;"></i>
+                <p class="mt-2">Школы и гимназии</p>
+                <small>Официальный перевозчик экскурсий</small>
+            </div>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="card p-3">
+                <i class="fas fa-building fa-3x" style="color: #f5a623;"></i>
+                <p class="mt-2">Крупные предприятия</p>
+                <small>Доставка сотрудников</small>
+            </div>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="card p-3">
+                <i class="fas fa-calendar-alt fa-3x" style="color: #f5a623;"></i>
+                <p class="mt-2">Мероприятия и фестивали</p>
+                <small>Трансфер гостей</small>
+            </div>
+        </div>
+    </div>
+</div>

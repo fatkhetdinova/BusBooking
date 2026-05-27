@@ -1,0 +1,1 @@
+﻿SELECT Id, Email, UserName FROM AspNetUsers WHERE Email = 'dispatcher@local.ru';

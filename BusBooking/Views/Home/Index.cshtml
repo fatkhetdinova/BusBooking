@@ -1,0 +1,71 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<style>
+    .hero-section {
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/images/hero-bg.jpg');
+        background-size: cover;
+        background-position: center;
+        padding: 100px 0;
+        color: white;
+        text-align: center;
+    }
+
+        .hero-section h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+    .feature-icon {
+        font-size: 48px;
+        color: #f5a623;
+        margin-bottom: 20px;
+    }
+
+    .service-card {
+        border: none;
+        border-radius: 15px;
+        transition: transform 0.3s;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+</style>
+
+
+<div class="hero-section">
+    <div class="container">
+        <h1>Аренда автобусов, микроавтобусов <br>и автомобилей с водителем в Казани</h1>
+        <p class="lead mb-4">Мы обслуживаем самые крупные мероприятия города: от деловых форумов до спортивных соревнований</p>
+        <a href="/Trip/Search" class="btn btn-lg btn-warning">🚌 Забронировать автобус</a>
+    </div>
+</div>
+
+<div class="container py-5">
+
+    <h2 class="text-center mb-5">Почему ТАТавтобус?</h2>
+    <div class="row text-center mb-5">
+        <div class="col-md-3"><div class="feature-icon"><i class="fas fa-bus"></i></div><h5>Большой автопарк</h5><p>Авто не старше 2 лет под любой бюджет</p></div>
+        <div class="col-md-3"><div class="feature-icon"><i class="fas fa-star"></i></div><h5>Отличная репутация</h5><p>С 2007 года на рынке Казани</p></div>
+        <div class="col-md-3"><div class="feature-icon"><i class="fas fa-shield-alt"></i></div><h5>Опытные водители</h5><p>Стаж более 10 лет, знают лучшие маршруты</p></div>
+        <div class="col-md-3"><div class="feature-icon"><i class="fas fa-clock"></i></div><h5>24/7</h5><p>Всегда примем заявку и предоставим транспорт</p></div>
+    </div>
+
+
+    <h2 class="text-center mb-5">Наши услуги</h2>
+    <div class="row">
+        <div class="col-md-4 mb-4"><div class="service-card card"><img src="/images/bus-50.jpg" class="card-img-top"><div class="card-body"><h5 class="card-title">Аренда автобусов</h5><p class="card-text">от 2500 ₽/час. До 53 мест. Для экскурсий, трансферов, мероприятий.</p><a href="/Trip/Search" class="btn btn-primary">Подробнее</a></div></div></div>
+        <div class="col-md-4 mb-4"><div class="service-card card"><img src="/images/minibus.jpg" class="card-img-top"><div class="card-body"><h5 class="card-title">Аренда микроавтобуса</h5><p class="card-text">от 2000 ₽/час. До 20 мест. Для корпоративов, свадеб, поездок.</p><a href="/Trip/Search" class="btn btn-primary">Подробнее</a></div></div></div>
+        <div class="col-md-4 mb-4"><div class="service-card card"><img src="/images/car.jpg" class="card-img-top"><div class="card-body"><h5 class="card-title">Аренда автомобилей</h5><p class="card-text">от 1700 ₽/час. До 4 мест. Бизнес и эконом класс.</p><a href="/Trip/Search" class="btn btn-primary">Подробнее</a></div></div></div>
+    </div>
+</div>

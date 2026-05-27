@@ -1,0 +1,55 @@
+﻿@model List<BusBooking.Models.TransportRoute>
+
+@{
+    ViewData["Title"] = "Управление маршрутами";
+}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+<h2>Управление маршрутами</h2>
+
+<form method="post" action="/Dispatcher/AddRoute" class="mb-4">
+    @Html.AntiForgeryToken()
+    <div class="row">
+        <div class="col-md-3"><input type="text" name="Name" class="form-control" placeholder="Название" required /></div>
+        <div class="col-md-3"><input type="text" name="DepartureCity" class="form-control" placeholder="Откуда" required /></div>
+        <div class="col-md-3"><input type="text" name="ArrivalCity" class="form-control" placeholder="Куда" required /></div>
+        <div class="col-md-2"><input type="number" step="100" name="BasePrice" class="form-control" placeholder="Цена" required /></div>
+        <div class="col-md-2"><input type="number" step="1" name="TravelTimeHours" class="form-control" placeholder="Время в пути" required /></div>
+        <div class="col-md-1"><input type="submit" value="Добавить" class="btn btn-primary" /></div>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Откуда</th>
+            <th>Куда</th>
+            <th>Цена</th>
+            <th>Время в пути</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Id</td>
+                <td>@r.Name</td>
+                <td>@r.DepartureCity</td>
+                <td>@r.ArrivalCity</td>
+                <td>@r.BasePrice ₽</td>
+                <td>@r.TravelTimeHours ч.</td>
+                <td>
+                    <form method="post" action="/Dispatcher/DeleteRoute" onsubmit="return confirm('Удалить маршрут?')">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@r.Id" />
+                        <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

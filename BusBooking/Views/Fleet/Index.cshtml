@@ -1,0 +1,211 @@
+﻿@model List<BusBooking.Models.Bus>
+@{
+    ViewData["Title"] = "Наш автопарк";
+}
+
+<style>
+    .fleet-hero {
+        background: linear-gradient(135deg, #1a4d8c 0%, #2c3e66 100%);
+        color: white;
+        padding: 60px 0;
+        border-radius: 20px;
+        margin-bottom: 40px;
+        text-align: center;
+    }
+
+    .vehicle-card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        height: 100%;
+    }
+
+        .vehicle-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .vehicle-card img {
+            height: 220px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+    .vehicle-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin-right: 8px;
+        margin-bottom: 8px;
+    }
+
+    .badge-green {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .badge-blue {
+        background: #e3f2fd;
+        color: #1565c0;
+    }
+
+    .badge-orange {
+        background: #fff3e0;
+        color: #ef6c00;
+    }
+
+    .btn-outline-primary {
+        border: 1px solid #1a4d8c;
+        background: transparent;
+        color: #1a4d8c;
+        padding: 8px 16px;
+        border-radius: 30px;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s;
+    }
+
+        .btn-outline-primary:hover {
+            background: #1a4d8c;
+            color: white;
+        }
+
+    .btn-primary {
+        background: #1a4d8c;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 30px;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s;
+        border: none;
+    }
+
+        .btn-primary:hover {
+            background: #f5a623;
+            transform: scale(1.02);
+        }
+
+    .d-flex {
+        display: flex;
+    }
+
+    .gap-2 {
+        gap: 10px;
+    }
+
+    .mt-3 {
+        margin-top: 15px;
+    }
+</style>
+
+<div class="fleet-hero">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Наш автопарк</h1>
+        <p class="lead">Комфортабельные автобусы, микроавтобусы и автомобили для любых задач</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-md-12 text-center">
+            <h2>Мы предлагаем транспорт на любой случай</h2>
+            <p class="text-muted">От поездки на двоих до перевозки целой делегации</p>
+        </div>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="vehicle-card card">
+                <img src="/images/bus-50.jpg" alt="Большой автобус">
+                <div class="card-body">
+                    <h4 class="card-title">Большие автобусы</h4>
+                    <p class="card-text text-muted">До 50 мест</p>
+                    <div class="mb-3">
+                        <span class="vehicle-badge badge-green"><i class="fas fa-users"></i> 50 мест</span>
+                        <span class="vehicle-badge badge-blue"><i class="fas fa-snowflake"></i> Кондиционер</span>
+                        <span class="vehicle-badge badge-blue"><i class="fas fa-toilet"></i> Туалет</span>
+                        <span class="vehicle-badge badge-orange"><i class="fas fa-tv"></i> TV</span>
+                        <span class="vehicle-badge badge-orange"><i class="fas fa-microphone"></i> Микрофон</span>
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        <a href="/Fleet/BusDetails" class="btn-outline-primary">Подробнее</a>
+                        <a href="/Trip/Search" class="btn-primary">Забронировать →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-4">
+            <div class="vehicle-card card">
+                <img src="/images/minibus.jpg" alt="Микроавтобус">
+                <div class="card-body">
+                    <h4 class="card-title">Микроавтобусы</h4>
+                    <p class="card-text text-muted">До 20 мест</p>
+                    <div class="mb-3">
+                        <span class="vehicle-badge badge-green"><i class="fas fa-users"></i> 20 мест</span>
+                        <span class="vehicle-badge badge-blue"><i class="fas fa-snowflake"></i> Кондиционер</span>
+                        <span class="vehicle-badge badge-orange"><i class="fas fa-charging-station"></i> USB</span>
+                        <span class="vehicle-badge badge-orange"><i class="fas fa-music"></i> Аудио</span>
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        <a href="/Fleet/MinibusDetails" class="btn-outline-primary">Подробнее</a>
+                        <a href="/Trip/Search" class="btn-primary">Забронировать →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    
+        <div class="col-md-4">
+            <div class="vehicle-card card">
+                <img src="/images/car.jpg" alt="Легковой автомобиль">
+                <div class="card-body">
+                    <h4 class="card-title">Легковые автомобили</h4>
+                    <p class="card-text text-muted">До 4 мест</p>
+                    <div class="mb-3">
+                        <span class="vehicle-badge badge-green"><i class="fas fa-users"></i> 4 места</span>
+                        <span class="vehicle-badge badge-blue"><i class="fas fa-climate-control"></i> Климат-контроль</span>
+                        <span class="vehicle-badge badge-orange"><i class="fas fa-couch"></i> Кожаный салон</span>
+                        <span class="vehicle-badge badge-orange"><i class="fas fa-wifi"></i> Wi-Fi</span>
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        <a href="/Fleet/CarDetails" class="btn-outline-primary">Подробнее</a>
+                        <a href="/Trip/Search" class="btn-primary">Забронировать →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <div class="card p-4" style="background: #f8f9fa;">
+                <h3 class="text-center mb-4">Классы транспорта</h3>
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <i class="fas fa-bus fa-3x" style="color: #f5a623;"></i>
+                        <h5 class="mt-2">Эконом-класс</h5>
+                        <p>Комфортабельные автобусы для групповых поездок, экскурсий, трансферов</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-shield-alt fa-3x" style="color: #f5a623;"></i>
+                        <h5 class="mt-2">Бизнес-класс</h5>
+                        <p>Микроавтобусы повышенной комфортности для деловых поездок</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-gem fa-3x" style="color: #f5a623;"></i>
+                        <h5 class="mt-2">VIP-класс</h5>
+                        <p>Представительские автомобили и автобусы для особых мероприятий</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

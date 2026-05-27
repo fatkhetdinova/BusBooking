@@ -1,0 +1,104 @@
+﻿@model List<BusBooking.Models.CharterRequest>
+
+@{
+    ViewData["Title"] = "Заявки на аренду";
+    var status = ViewBag.CurrentStatus;
+}
+
+<h2>📋 Заявки на аренду транспорта</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<!-- Фильтры -->
+<div class="mb-4">
+    <a href="/Dispatcher/CharterRequests?status=All" class="btn btn-sm btn-secondary">Все</a>
+    <a href="/Dispatcher/CharterRequests?status=New" class="btn btn-sm btn-warning">🟡 Новые</a>
+    <a href="/Dispatcher/CharterRequests?status=Confirmed" class="btn btn-sm btn-success">✅ Подтверждённые</a>
+    <a href="/Dispatcher/CharterRequests?status=Rejected" class="btn btn-sm btn-danger">❌ Отклонённые</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Нет заявок</div>
+}
+else
+{
+    foreach (var r in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h5>
+                            @r.DepartureCity → @r.ArrivalCity
+                            @if (r.Status == "New")
+                            {
+                                <span class="badge bg-warning">🟡 Новая</span>
+                            }
+                            else if (r.Status == "Confirmed")
+                            {
+                                <span class="badge bg-success">✅ Подтверждена</span>
+                            }
+                            else if (r.Status == "Rejected")
+                            {
+                                <span class="badge bg-danger">❌ Отклонена</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Отменена</span>
+                            }
+                        </h5>
+                        <p><strong>Клиент:</strong> @r.FullName | @r.Email | @r.Phone</p>
+                        <p><strong>Дата:</strong> @r.TripDate.ToString("dd.MM.yyyy") | <strong>Часов:</strong> @r.HoursCount | <strong>Пассажиров:</strong> @r.PassengerCount</p>
+                        <p><strong>Тип транспорта:</strong> @(r.VehicleType ?? "Не указан")</p>
+
+                        @if (r.AssignedBusId.HasValue && r.AssignedBus != null)
+                        {
+                            <p><strong>🚍 Назначенный транспорт:</strong> @r.AssignedBus.Model (@r.AssignedBus.RegistrationNumber)</p>
+                        }
+
+                        @if (!string.IsNullOrEmpty(r.Requests))
+                        {
+                            <p><strong>Пожелания:</strong> @r.Requests</p>
+                        }
+                        @if (!string.IsNullOrEmpty(r.DispatcherComment))
+                        {
+                            <p><strong>Комментарий:</strong> @r.DispatcherComment</p>
+                        }
+                        @if (r.Price.HasValue)
+                        {
+                            <p><strong>Стоимость:</strong> @r.Price ₽</p>
+                        }
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <small>Заявка от @r.CreatedAt.ToString("dd.MM.yyyy HH:mm")</small>
+                        @if (r.Status == "New")
+                        {
+                            <div class="mt-2">
+                                <form method="get" action="/Dispatcher/QuickConfirmCharter" class="d-inline">
+                                    <input type="hidden" name="id" value="@r.Id" />
+                                    <select name="busId" class="form-select form-select-sm d-inline-block w-auto" required>
+                                        <option value="">-- Назначить автобус --</option>
+                                        @foreach (var b in ViewBag.Buses as List<BusBooking.Models.Bus>)
+                                        {
+                                            <option value="@b.Id">@b.Model (@b.RegistrationNumber)</option>
+                                        }
+                                    </select>
+                                    <button type="submit" class="btn btn-success btn-sm">✅ Подтвердить</button>
+                                </form>
+                                <a href="/Dispatcher/QuickRejectCharter?id=@r.Id" class="btn btn-danger btn-sm" onclick="return confirm('Отклонить заявку?')">❌ Отклонить</a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}

@@ -1,0 +1,94 @@
+﻿@{
+    ViewData["Title"] = "Легковые автомобили";
+}
+
+<style>
+    .vehicle-detail-hero {
+        background: linear-gradient(135deg, #1a4d8c 0%, #2c3e66 100%);
+        color: white;
+        padding: 60px 0;
+        border-radius: 20px;
+        margin-bottom: 40px;
+        text-align: center;
+    }
+
+    .spec-list {
+        list-style: none;
+        padding: 0;
+    }
+
+        .spec-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .spec-list i {
+            width: 30px;
+            color: #f5a623;
+        }
+
+    .price-badge {
+        background: #f5a623;
+        color: #1a4d8c;
+        padding: 15px;
+        border-radius: 15px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+        .price-badge .price {
+            font-size: 32px;
+            font-weight: 800;
+        }
+</style>
+
+<div class="vehicle-detail-hero">
+    <div class="container">
+        <h1 class="display-4 fw-bold">🚘 Легковые автомобили</h1>
+        <p class="lead">Представительский класс для деловых поездок и встреч</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <img src="/images/car.jpg" class="img-fluid rounded" style="width: 100%; border-radius: 20px;">
+        </div>
+        <div class="col-md-6">
+            <h2>Характеристики</h2>
+            <ul class="spec-list">
+                <li><i class="fas fa-users"></i> Количество мест: 3-4</li>
+                <li><i class="fas fa-climate-control"></i> Климат-контроль</li>
+                <li><i class="fas fa-couch"></i> Кожаный салон премиум-класса</li>
+                <li><i class="fas fa-wifi"></i> Wi-Fi в автомобиле</li>
+                <li><i class="fas fa-tint"></i> Бутилированная вода</li>
+                <li><i class="fas fa-suitcase"></i> Багажник для 2-3 чемоданов</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="price-badge">
+                <div class="price">от 1700 ₽/час</div>
+                <span>Минимальный заказ — 1 час</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="price-badge">
+                <div class="price">Встреча в аэропорту</div>
+                <span>С табличкой, бесплатно</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="price-badge" style="background:#2c3e66; color:white;">
+                <div class="price">VIP-обслуживание</div>
+                <span>Водитель в костюме</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="/Trip/Search" class="btn btn-primary btn-lg">🚘 Забронировать автомобиль</a>
+    </div>
+</div>

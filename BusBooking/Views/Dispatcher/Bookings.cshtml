@@ -1,0 +1,114 @@
+﻿@model List<BusBooking.Models.Booking>
+@{
+    ViewData["Title"] = "Бронирования";
+    var status = ViewBag.CurrentStatus;
+}
+
+<h2>📋 Все бронирования</h2>
+
+<div class="mb-3">
+    <a href="/Dispatcher/Bookings?status=All" class="btn btn-sm btn-secondary">Все</a>
+    <a href="/Dispatcher/Bookings?status=New" class="btn btn-sm btn-warning">🟡 Новые</a>
+    <a href="/Dispatcher/Bookings?status=Confirmed" class="btn btn-sm btn-success">✅ Подтверждённые</a>
+    <a href="/Dispatcher/Bookings?status=Cancelled" class="btn btn-sm btn-danger">❌ Отменённые</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Бронирований не найдено</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Клиент</th>
+                <th>Маршрут</th>
+                <th>Дата</th>
+                <th>Место</th>
+                <th>Пожелания</th>
+                <th>Статус</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var b in Model)
+            {
+                <tr>
+                    <td>@b.Id</td>
+                    <td>@b.FullName<br /><small>@b.Email</small></td>
+                    <td>@b.Trip?.Route?.DepartureCity → @b.Trip?.Route?.ArrivalCity</td>
+                    <td>@b.Trip?.DepartureTime.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@b.TripSeat?.SeatNumber</td>
+                    <td>
+                        @if (b.HasChildSeat)
+                        {
+                            <span>🧒</span>
+                        }
+                        @if (b.HasAnimal)
+                        {
+                            <span>🐕</span>
+                        }
+                        @if (b.HasBigLuggage)
+                        {
+                            <span>🧳</span>
+                        }
+                        @if (b.IsComfortClass)
+                        {
+                            <span>✨</span>
+                        }
+                        @if (!string.IsNullOrEmpty(b.StopRequest))
+                        {
+                            <span>📍 @b.StopRequest</span>
+                        }
+                    </td>
+                    <td>
+                        @if (b.Status == "New")
+                        {
+                            <span class="badge bg-warning">Новое</span>
+                        }
+                        else if (b.Status == "Confirmed")
+                        {
+                            <span class="badge bg-success">Подтверждено</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Отменено</span>
+                        }
+                    </td>
+                    <td>
+                        @if (b.Status == "New")
+                        {
+                   
+                                <a href="/Dispatcher/ConfirmBookingLink?id=@b.Id" 
+                                        class="btn btn-success btn-sm" 
+                                            onclick="return confirm('Подтвердить бронирование?')">
+                                            ✅ Подтвердить
+                                </a>
+            
+                            <a href="/Dispatcher/CancelBookingLink?id=@b.Id" 
+                            class="btn btn-danger btn-sm" 
+                            onclick="return confirm('Отменить бронирование?')">
+                            ❌ Отменить
+                            </a>
+                        }
+                        else if (b.Status == "Confirmed")
+                        {
+
+                         <a href="/Dispatcher/CancelBookingLink?id=@b.Id" 
+                         class="btn btn-warning btn-sm" 
+                         onclick="return confirm('Отменить уже подтверждённое бронирование?')">
+                        ❌ Отменить
+                        </a>
+                        }
+                        else
+                         {
+                            <span>—</span>
+                         }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
